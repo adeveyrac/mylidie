@@ -1246,7 +1246,7 @@
       e.preventDefault();
       var url=dl.getAttribute('href');
       dl.classList.add('busy');
-      fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+      fetch(url,{headers:{Authorization:'Bearer '+tok}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
         var u=URL.createObjectURL(b),a=document.createElement('a');
         a.href=u;a.download='appel-'+String(c.d||'').replace(/[^0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp3';
         document.body.appendChild(a);a.click();a.remove();
@@ -1368,7 +1368,8 @@
     // Un enregistrement déjà téléchargé n'est pas redemandé au serveur.
     (blobs[url]
       ? Promise.resolve(blobs[url])
-      : fetch(url).then(function(r){if(!r.ok)throw 0;return r.blob()})
+      // Le proxy exige le jeton de l'utilisateur : la RLS de Supabase décide qui peut écouter cet appel.
+      : fetch(url,{headers:{Authorization:'Bearer '+tok}}).then(function(r){if(!r.ok)throw 0;return r.blob()})
                   .then(function(b){return blobs[url]=URL.createObjectURL(b)})
     ).then(function(src){
       au=new Audio(src);auUrl=url;au.playbackRate=rate;
