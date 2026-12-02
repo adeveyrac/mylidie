@@ -2248,6 +2248,9 @@
     {s:'#feedBtn',t:"Un souci avec l'agent ?",x:"Une mauvaise réponse, une information qui manque : dites-le ici, on corrige l'agent."},
     {s:'#userBtn',t:'Votre compte',x:"Ce que l'agent sait de votre établissement, le mode sombre, et ce guide à revoir."}
   ];
+  // ⚠️ RÈGLE : toute fonctionnalité ajoutée, renommée ou retirée met à jour GUIDE (étapes, sélecteurs,
+  // textes) ET, si les clients existants doivent l'apprendre, une nouvelle liste NEWS + NEWS_V.
+  // Une étape dont la cible a disparu est sautée en silence : un guide périmé ne casse rien, il ment.
   // Nouveautés : jouées une fois, au premier lancement qui suit leur mise en ligne, à qui a
   // déjà vu le guide (un nouveau compte a le guide, qui les contient). Nouvelle annonce =
   // nouvelle liste + nouvelle valeur de NEWS_V.
